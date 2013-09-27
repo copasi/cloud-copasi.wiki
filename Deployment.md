@@ -46,6 +46,7 @@ Populate the database and create a superuser
 * `export PYTHONPATH=$PYTHONPATH:/home/cloud-copasi/cloud-copasi`
 * `export DJANGO_SETTINGS_MODULE=cloud_copasi.settings`
 * `python manage.py syncdb`
+* `python manage.py migrate`
 
 And create the static files directory
 * `python manage.py collectstatic`
