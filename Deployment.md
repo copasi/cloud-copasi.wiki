@@ -99,6 +99,9 @@ And add the following configuration to this file:
     
     </VirtualHost>
 
+Now enable the site, and reload apache
+* `sudo a2ensite cloud-copasi`
+* `sudo service apache2 reload`
 ### Background daemon installation
 
 The background daemon runs in addition to the web server, and periodically polls the bosco queue for completed jobs. The background daemon is located in cloud_copasi/background_daemon/cloud_copasi_daemon.py, and can be started by adding the cloud-copasi source folder to the python path, and setting the DJANGO_SETTINGS_MODULE variable as above, and then running
