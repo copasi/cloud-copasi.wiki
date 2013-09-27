@@ -144,3 +144,12 @@ And stopped:
 
 sudo /etc/init.d/cloud-copasi-daemon stop
 
+# Upgrading
+Upgrading to a new version of Cloud-COPASI requires a few simple steps:
+* Stop the background daemon and web server
+* Go to the cloud-copasi source folder, and run
+* `git pull origin master`
+* Add the source folder to the python path and add the DJANGO_SETTINGS_MODULE variables as above, and run:
+* `python manage.py migrate`
+* Start the web server
+* Start the background daemon
