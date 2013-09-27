@@ -9,7 +9,7 @@ The following software packages must be installed and configured:
 * [MatPlotLib](http://matplotlib.org/)
 * [Django](https://www.djangoproject.com/) version 1.5 or greater
 * [South](http://south.aeracode.org/)
-* [Boto][https://github.com/boto/boto)
+* [Boto](https://github.com/boto/boto)
 * [Bosco](http://bosco.opensciencegrid.org/) (installed as a separate user - see below)
 * [COPASI](http://www.copasi.org) (executable as a separate user - see below)
 * A web server compatible with Django, such as Apache
