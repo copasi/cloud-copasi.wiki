@@ -65,7 +65,7 @@ And add the following configuration to this file:
         ServerName domain.com
         ServerAlias cloudcopasi
 
-        Alias /cloud-copasi/static/ /home/cloud-copasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/
+        Alias /cloud-copasi/static /home/cloud-copasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/
 
         <Directory /home/cloud-copasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/>
             Order deny,allow
@@ -81,7 +81,7 @@ And add the following configuration to this file:
 
     WSGIDaemonProcess cloudcopasi user=cloud-copasi group=cloud-copasi threads=5 python-path=/home/cloud-copasi/cloud-copsai/
     WSGIProcessGroup cloudcopasi
-    WSGIScriptAlias /cloud-copasi/ /home/cloud-copasi/cloud-copasi/cloud_copasi/wsgi.py
+    WSGIScriptAlias /cloud-copasi /home/cloud-copasi/cloud-copasi/cloud_copasi/wsgi.py
 
 
         <Directory /home/cloud-copasi/cloud-copasi/cloud_copasi/>
