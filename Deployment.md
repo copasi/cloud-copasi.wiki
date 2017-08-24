@@ -33,7 +33,7 @@ Then, create a folder in which to install Cloud-COPASI, and ensure it is read/wr
 ### Web interface Installation
 
 Download the latest stable branch of the source code:
-* `git clone git://github.com/edkent/cloud-copasi.git`
+* `git clone git://github.com/copasi/cloud-copasi.git`
 
 Rename the file cloud_copasi/settings.py.RENAME_ME to cloud_copasi/settings.py and fill in the details for the database, file locations, email settings etc.
 
