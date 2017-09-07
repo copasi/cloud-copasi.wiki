@@ -42,18 +42,27 @@ Replace the file in your bosco installation bosco/bin/bosco_cluster with the cus
 
 Populate the database and create a superuser
 
-Add the Cloud-COPASI source folder to the python path, and set the Django setting module.
-`export PYTHONPATH=$PYTHONPATH:/home/cloud-copasi/cloud-copasi`
-`export DJANGO_SETTINGS_MODULE=cloud_copasi.settings`
-In bash, for example, these can be make persistent by putting those lines in a created ~/.bash_aliases file (which is sourced by ~/.bashrc).
+Add the Cloud-COPASI source folder to the python path, and set the Django setting module:
+
+```shell
+export PYTHONPATH=$PYTHONPATH:/home/cloud-copasi/cloud-copasi
+export DJANGO_SETTINGS_MODULE=cloud_copasi.settings
+```
+In bash, for example, those can be make persistent by putting those lines in a created `~/.bash_aliases` file (which is sourced by `~/.bashrc`).
 
 Go to the cloud-copasi directory and run syncdb and migrate:
-`cd cloud-copasi`
-`python manage.py syncdb`
-`python manage.py migrate`
+
+```shell
+cd cloud-copasi
+python manage.py syncdb
+python manage.py migrate
+```
 
 And create the static files directory
-`python manage.py collectstatic`
+
+```shell
+python manage.py collectstatic
+```
 
 Now, add Cloud-COPASI to the web server configuration. Cloud-COPASI can be run on any web server capable of running Django applications (see http://docs.djangoproject.com/en/1.2/howto/deployment/), though the Django documentation recommends using Apache with the mod_wsgi Python interface.
 
