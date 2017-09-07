@@ -48,7 +48,7 @@ Add the Cloud-COPASI source folder to the python path, and set the Django settin
 export PYTHONPATH=$PYTHONPATH:/home/cloud-copasi/cloud-copasi
 export DJANGO_SETTINGS_MODULE=cloud_copasi.settings
 ```
-In bash, for example, those can be make persistent by putting those lines in a created `~/.bash_aliases` file (which is sourced by `~/.bashrc`).
+In bash, for example, those can be made persistent by putting those lines in a created `~/.bash_aliases` file (which is sourced by `~/.bashrc`).
 
 Go to the cloud-copasi directory and run syncdb and migrate:
 
