@@ -24,16 +24,21 @@ A new database should be created, and username and password should be set up to 
 
 ### User setup
 For security reasons, Cloud-COPASI should run as its own user.
-* `adduser cloud-copasi`
-* `su cloud-copasi`
-You should then install [Bosco](http://bosco.opensciencegrid.org/) in the home directory of the cloud-copasi user. You should also ensure that the CopasiSE binary is readable and executable by the cloud-copasi user.
+```shell
+adduser cloudcopasi
+su cloudcopasi
+```
 
-Then, create a folder in which to install Cloud-COPASI, and ensure it is read/writeable by the cloud-copasi user. You should also create folders to store log files, user files, and ssh keypairs.
+You should then install [Bosco](http://bosco.opensciencegrid.org/) in the home directory of the cloudcopasi user. You should also ensure that the CopasiSE binary is readable and executable by the cloud-copasi user.
+
+Then, create a folder in which to install Cloud-COPASI, and ensure it is read/writeable by the cloudcopasi user. You should also create folders to store log files, user files, and ssh keypairs.
 
 ### Web interface Installation
 
 Download the latest stable branch of the source code:
-* `git clone git://github.com/copasi/cloud-copasi.git`
+```shell
+git clone git://github.com/copasi/cloud-copasi.git
+```
 
 Rename the file cloud_copasi/settings.py.RENAME_ME to cloud_copasi/settings.py and fill in the details for the database, file locations, email settings etc.
 
@@ -45,7 +50,7 @@ Populate the database and create a superuser
 Add the Cloud-COPASI source folder to the python path, and set the Django setting module:
 
 ```shell
-export PYTHONPATH=$PYTHONPATH:/home/cloud-copasi/cloud-copasi
+export PYTHONPATH=$PYTHONPATH:/home/cloudcopasi/cloud-copasi
 export DJANGO_SETTINGS_MODULE=cloud_copasi.settings
 ```
 In bash, for example, those can be made persistent by putting those lines in a created `~/.bash_aliases` file (which is sourced by `~/.bashrc`).
@@ -78,26 +83,26 @@ And add the following configuration to this file:
         ServerName domain.com
         ServerAlias cloudcopasi
 
-        Alias /cloud-copasi/static /home/cloud-copasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/
+        Alias /cloud-copasi/static /home/cloudcopasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/
 
-        <Directory /home/cloud-copasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/>
+        <Directory /home/cloudcopasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/>
             Order deny,allow
             Allow from all
         </Directory>
     
-        Alias /cloud-copasi/admin/static /home/cloud-copasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/admin-media/
+        Alias /cloud-copasi/admin/static /home/cloudcopasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/admin-media/
     
-        <Directory /home/cloud-copasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/admin-media/>
+        <Directory /home/cloudcopasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/admin-media/>
             Order deny,allow
             Allow from all
         </Directory>
 
-    WSGIDaemonProcess cloudcopasi user=cloud-copasi group=cloud-copasi threads=5 python-path=/home/cloud-copasi/cloud-copsai/
-    WSGIProcessGroup cloudcopasi
-    WSGIScriptAlias /cloud-copasi /home/cloud-copasi/cloud-copasi/cloud_copasi/wsgi.py
+    WSGIDaemonProcess cloud-copasi user=cloudcopasi group=cloudcopasi threads=5 python-path=/home/cloudcopasi/cloud-copsai/
+    WSGIProcessGroup cloud-copasi
+    WSGIScriptAlias /cloud-copasi /home/cloudcopasi/cloud-copasi/cloud_copasi/wsgi.py
 
 
-        <Directory /home/cloud-copasi/cloud-copasi/cloud_copasi/>
+        <Directory /home/cloudcopasi/cloud-copasi/cloud_copasi/>
             Order deny,allow
             Allow from all
         </Directory>
@@ -135,8 +140,8 @@ Alternatively (and recommended), you can add the daemon as a system process.For 
     
     #Fill in the appropriate locations in the PYTHONPATH below.
     
-    #Replace cloud-copasi with the username you wish to run the cloud-copasi-daemon as
-    sudo -u cloud-copasi sh -c "export PYTHONPATH=$PYTHONPATH:/home/cloud-copasi/cloud-copasi; export DJANGO_SETTINGS_MODULE=cloud_copasi.settings; python /home/cloud-copasi/cloud-copasi/cloud_copasi/background_daemon/cloud_copasi_daemon.py $@"
+    #Replace cloudcopasi with the username you wish to run the cloud-copasi-daemon as
+    sudo -u cloudcopasi sh -c "export PYTHONPATH=$PYTHONPATH:/home/cloudcopasi/cloud-copasi; export DJANGO_SETTINGS_MODULE=cloud_copasi.settings; python /home/cloudcopasi/cloud-copasi/cloud_copasi/background_daemon/cloud_copasi_daemon.py $@"
     
 
 And mark it as executable
