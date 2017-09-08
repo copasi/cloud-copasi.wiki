@@ -29,9 +29,23 @@ adduser cloudcopasi
 su cloudcopasi
 ```
 
-You should then install [Bosco](http://bosco.opensciencegrid.org/) in the home directory of the cloudcopasi user. You should also ensure that the CopasiSE binary is readable and executable by the cloud-copasi user.
+You should then install [Bosco](http://bosco.opensciencegrid.org/) in the home directory of the cloudcopasi user.
 
-Then, create a folder in which to install Cloud-COPASI, and ensure it is read/writeable by the cloudcopasi user. You should also create folders to store log files, user files, and ssh keypairs.
+You should also ensure that the CopasiSE binary is available, readable, and executable by the cloud-copasi user. E.g.
+```shell
+mkdir -p copasi/bin
+cd copasi
+wget https://github.com/copasi/COPASI/releases/download/Build-158/COPASI-4.20.158-AllSE.tar.gz
+tar -xzvf COPASI-4.20.158-AllSE.tar.gz
+cd bin
+ln -s ../COPASI-4.20.158-AllSE/Linux64/CopasiSE
+cd
+```
+
+You should also create folders to store log files, user files, and ssh keypairs.
+```shell
+mkdir log user-files instance_keypairs
+```
 
 ### Web interface Installation
 
@@ -40,10 +54,13 @@ Download the latest stable branch of the source code:
 git clone git://github.com/copasi/cloud-copasi.git
 ```
 
-Rename the file cloud_copasi/settings.py.RENAME_ME to cloud_copasi/settings.py and fill in the details for the database, file locations, email settings etc.
+Copy the file cloud-copasi/cloud_copasi/settings.py.EXAMPLE to cloud-copasi/cloud_copasi/settings.py and fill in the details for the database, file locations. Eg.
+```shell
+cd cloud-copasi/cloud_copasi
+cp settings.py.EXAMPLE settings.py
+```
 
 Replace the file in your bosco installation bosco/bin/bosco_cluster with the customised file in cloud-copasi/bosco, and ensure that the copasise variable points to the location of the CopasiSE binary
-
 
 Populate the database and create a superuser
 
