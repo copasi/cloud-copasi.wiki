@@ -54,10 +54,11 @@ Download the latest stable branch of the source code:
 git clone git://github.com/copasi/cloud-copasi.git
 ```
 
-Copy the file cloud-copasi/cloud_copasi/settings.py.EXAMPLE to cloud-copasi/cloud_copasi/settings.py and fill in the details for the database, file locations. Eg.
+Copy settings.py.EXAMPLE to settings.py and fill in the details for the database, file locations. Eg.
 ```shell
 cd cloud-copasi/cloud_copasi
 cp settings.py.EXAMPLE settings.py
+vim settings.py
 ```
 
 Replace the file in your bosco installation bosco/bin/bosco_cluster with the customised file in cloud-copasi/bosco, and ensure that the copasise variable points to the location of the CopasiSE binary
