@@ -59,6 +59,7 @@ Copy settings.py.EXAMPLE to settings.py and fill in the details for the database
 cd cloud-copasi/cloud_copasi
 cp settings.py.EXAMPLE settings.py
 vim settings.py
+cd
 ```
 
 Replace the file in your bosco installation bosco/bin/bosco_cluster with the customised file in cloud-copasi/bosco, and ensure that the copasise variable points to the location of the CopasiSE binary
