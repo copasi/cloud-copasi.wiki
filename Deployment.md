@@ -1,7 +1,7 @@
 ## Introduction
 We host a free implementation of Cloud-COPASI at [cloud.copasi.org](cloud.copasi.org). However, if you would prefer, you can deploy your own implementation from the source code by following the instructions below.
 
-## Prerequisites
+## Requirements
 The following software packages must be installed and configured:
 * A Linux or UNIX system
 * Python 2.7
@@ -18,7 +18,6 @@ The following software packages must be installed and configured:
 ## Installation
 ### Database setup
 A new database should be created, and username and password should be set up to allow Cloud-COPASI to access this database. Refer to your database documentation for details on how to do this. Initially this user must have permission to create tables in the database.
-
 
 
 ### User setup
@@ -61,9 +60,7 @@ vim settings.py
 cd
 ```
 
-Replace the file in your bosco installation bosco/bin/bosco_cluster with the customised file in cloud-copasi/bosco, and ensure that the copasise variable points to the location of the CopasiSE binary
-
-Populate the database and create a superuser
+### Let our environment know . . .
 
 Add the Cloud-COPASI source folder to the python path, and set the Django setting module:
 
@@ -72,6 +69,50 @@ export PYTHONPATH=$PYTHONPATH:/home/cloudcopasi/cloud-copasi
 export DJANGO_SETTINGS_MODULE=cloud_copasi.settings
 ```
 In bash, for example, those can be made persistent by putting those lines in a created `~/.bash_aliases` file (which is sourced by `~/.bashrc`).
+
+
+### Python Depenencies
+Let's use Python's virtualenv to sandbox your own versions of Python and the needed modules away from any system python packages, and try to ease replication of a working setup.
+
+Chances are you already have Python installed. The current version of Cloud Copasi uses Python 2.7. Check this by . . .
+```shell
+python --version
+```
+Otherwise install Python 2.7.
+
+pip is a tool for installing Python packages from the [Python Package Index](http://pypi.python.org/). Let's bootstrap the older, more primitive, built-in installer to get pip.
+```shell
+sudo easy_install pip
+```
+
+Now let's use pip to install virtualenv.
+```shell
+sudo pip install virtualenv
+```
+
+virtualenv is used to set up local directories for a separate Python, pip, and any python modules you want to install. It also includes a shell commands which, when run (i.e. "sourced")
+will set your PYTHON_PATH to first look in your local environment for your Python stuff. This also loads a shell function to "deactivate" this behavior.
+```shell
+cd ~/cloud-copasi
+virtualenv env
+```
+. . . creates a an "env" directory, which will be minimally populated with local versions of Python, pip, some shell code, etc.
+Now let's "activate" our shell environment to set our shell's PYTHON_PATH to try and use any python stuff under our "env" directory, before any system Python packages 
+(and set the prompt to remind us of this state)
+```shell
+source env/bin/activate
+```
+Now is where this sandboxing will help us. The pip now used will be the local one, and packages installed with that will now be installed under our "env". We could now use pip to install
+Django and the other Python dependencies, individually. But we can instead utilze a list of the exact packages, with versions, to tell pip what to install.
+This has been saved in ~/cloud-copasi/requirements.txt ("pip freeze > requirements.txt" generated this from a working configuration). Tell pip to install these by . . .
+```shell
+pip install -r requirements.txt
+```
+
+### Bosco
+Replace the file in your bosco installation bosco/bin/bosco_cluster with the customised file in cloud-copasi/bosco, and ensure that the copasise variable points to the location of the CopasiSE binary
+
+Populate the database and create a superuser
 
 Go to the cloud-copasi directory and run syncdb and migrate:
 
