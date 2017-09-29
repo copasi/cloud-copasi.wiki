@@ -105,7 +105,7 @@ Now let's use pip to install virtualenv.
 sudo pip install virtualenv
 ```
 
-virtualenv is used to set up local directories for a separate Python, pip, and any python modules you want to install. It also includes a shell commands which, when run (i.e. "sourced")
+virtualenv is used to set up local directories for a separate Python, pip, and any python modules you want to install. It also includes shell commands which, when run (i.e. "sourced")
 will set your PYTHON_PATH to first look in your local environment for your Python stuff. This also loads a shell function to "deactivate" this behavior.
 ```shell
 cd ~/cloud-copasi
@@ -118,7 +118,7 @@ Now let's "activate" our shell environment to set our shell's PYTHON_PATH to try
 source env/bin/activate
 ```
 Now is where this sandboxing will help us. The pip now used will be the local one, and packages installed with that will now be installed under our "env". We could now use pip to install
-Django and the other Python dependencies, individually. But we can instead utilze a list of the exact packages, with versions, to tell pip what to install.
+Django and the other Python dependencies, individually. But we can instead utilize a list of the exact packages, with versions, to tell pip what to install.
 This has been saved in ~/cloud-copasi/requirements.txt ("pip freeze > requirements.txt" generated this from a working configuration). Tell pip to install these by . . .
 ```shell
 pip install -r requirements.txt
