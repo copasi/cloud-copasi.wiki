@@ -27,8 +27,21 @@ adduser cloudcopasi
 su cloudcopasi
 ```
 
-You should then install [Bosco](http://bosco.opensciencegrid.org/) in the home directory of the cloudcopasi user.
+### Bosco
+Bosco is a client, built on top of [HTCondor](https://research.cs.wisc.edu/htcondor/), which enables sending jobs via ssh, to resources using different batch job schedulers (PBS, Torque, SLURM, etc.)
+It had been developed by [Open Science Grid](http://bosco.opensciencegrid.org/), but appears to be maintained/included as part of HTCondor. Packages are available for/in certain Linux distributions, 
+but seem to have problematic defaults, not working well for a personal Bosco pool. So to avoid this, and separate dependencies from the operating system, let's just download the tarball. The download 
+can be found [here](https://research.cs.wisc.edu/htcondor/downloads/). For a Linux Mint 18.1 'Serena' system, I went for the Current Stable Release  condor-8.6.6-x86_64_Ubuntu16-stripped.tar.gz.
+Unpack this in the home directory of the cloudcopasi user, and run the bosco install script.
+```shell
+tar -xvxf condor-8.6.6-x86_64_Ubuntu16-stripped.tar.gz
+cd  condor-8.6.6-x86_64_Ubuntu16-stripped
+./bosco_install
 
+```
+This, by default, appears to install bosco into the cloudcopasi user's home directory (~/bosco). This is the default expected location in settings.py.EXAMPLE.
+
+### COPASI
 You should also ensure that the CopasiSE binary is available, readable, and executable by the cloud-copasi user. E.g.
 ```shell
 mkdir -p copasi/bin
@@ -59,6 +72,8 @@ cp settings.py.EXAMPLE settings.py
 vim settings.py
 cd
 ```
+
+Replace the file in your bosco installation (~/bosco/bin/bosco_cluster) with the customised file in cloud-copasi/bosco, and ensure that the copasise variable points to the location of the CopasiSE binary.
 
 ### Let our environment know . . .
 
@@ -108,9 +123,6 @@ This has been saved in ~/cloud-copasi/requirements.txt ("pip freeze > requiremen
 ```shell
 pip install -r requirements.txt
 ```
-
-### Bosco
-Replace the file in your bosco installation bosco/bin/bosco_cluster with the customised file in cloud-copasi/bosco, and ensure that the copasise variable points to the location of the CopasiSE binary
 
 Populate the database and create a superuser
 
