@@ -31,11 +31,11 @@ su cloudcopasi
 Bosco is a client, built on top of [HTCondor](https://research.cs.wisc.edu/htcondor/), which enables sending jobs via ssh, to resources using different batch job schedulers (PBS, Torque, SLURM, etc.)
 It had been developed by [Open Science Grid](http://bosco.opensciencegrid.org/), but appears to be maintained/included as part of HTCondor. Packages are available for/in certain Linux distributions, 
 but seem to have problematic defaults, not working well for a personal Bosco pool. So to avoid this, and separate dependencies from the operating system, let's just download the tarball. The download 
-can be found [here](https://research.cs.wisc.edu/htcondor/downloads/). For a Linux Mint 18.1 'Serena' system, I went for the Current Stable Release  condor-8.6.6-x86_64_Ubuntu16-stripped.tar.gz.
+can be found [here](https://research.cs.wisc.edu/htcondor/downloads/). For an Ubuntu 16.4 system, I went for the Current Stable Release  condor-8.6.9-x86_64_Ubuntu16-stripped.tar.gz.
 Unpack this in the home directory of the cloudcopasi user, and run the bosco install script.
 ```shell
-tar -xvxf condor-8.6.6-x86_64_Ubuntu16-stripped.tar.gz
-cd  condor-8.6.6-x86_64_Ubuntu16-stripped
+tar -xvxf condor-8.6.9-x86_64_Ubuntu16-stripped.tar.gz
+cd  condor-8.6.9-x86_64_Ubuntu16-stripped
 ./bosco_install
 
 ```
@@ -46,10 +46,10 @@ You should also ensure that the CopasiSE binary is available, readable, and exec
 ```shell
 mkdir -p copasi/bin
 cd copasi
-wget https://github.com/copasi/COPASI/releases/download/Build-158/COPASI-4.20.158-AllSE.tar.gz
-tar -xzvf COPASI-4.20.158-AllSE.tar.gz
+wget https://github.com/copasi/COPASI/releases/download/Build-170/COPASI-4.22.170-AllSE.tar.gz
+tar -xzvf COPASI-4.22.170-AllSE.tar.gz
 cd bin
-ln -s ../COPASI-4.20.158-AllSE/Linux64/CopasiSE
+ln -s ../COPASI-4.22.170-AllSE/Linux64/CopasiSE
 cd
 ```
 
@@ -105,9 +105,9 @@ python --version
 ```
 Otherwise install Python 2.7.
 
-pip is a tool for installing Python packages from the [Python Package Index](http://pypi.python.org/). Let's bootstrap the older, more primitive, built-in installer to get pip.
+pip is a tool for installing Python packages from the [Python Package Index](http://pypi.python.org/). Let's install pip.
 ```shell
-sudo easy_install pip
+sudo apt-get install python-pip
 ```
 
 Now let's use pip to install virtualenv.
