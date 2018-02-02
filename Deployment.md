@@ -16,9 +16,43 @@ The following software packages must be installed and configured:
 * Git
 
 ## Installation
-### Database setup
+### Database
+A PostGres database (on Ubuntu) example follows:
+Install, if not already done.
+```shell
+sudo apt-get update
+sudo apt-get install postgresql postgresql-contrib
+
+```
 A new database should be created, and username and password should be set up to allow Cloud-COPASI to access this database. Refer to your database documentation for details on how to do this. Initially this user must have permission to create tables in the database.
 
+Eg.
+Become the postgress user (default from installation), to gain (inherited) priviledges for the postgres administrative user.
+```shell
+sudo -i -u postgres
+```
+
+Use the psql interactive shell to connect to the database server. Then create the database and give your cloud_copasi_user (specified in ~/cloud-copasi/cloud_copasi/settings.py) the necessary permissions.
+```shell
+psql
+psql (9.5.10)
+Type "help" for help.
+
+postgres=# CREATE DATABASE cloud_copasi_db;
+CREATE DATABASE
+postgres=# CREATE USER cloud_copasi_user WITH PASSWORD 'password';
+CREATE ROLE
+postgres=# ALTER ROLE cloud_copasi_user SET client_encoding TO 'utf8';
+ALTER ROLE
+postgres=# ALTER ROLE cloud_copasi_user SET default_transaction_isolation TO 'read committed';
+ALTER ROLE
+postgres=# ALTER ROLE cloud_copasi_user SET timezone TO 'UTC';
+ALTER ROLE
+postgres=# GRANT ALL PRIVILEGES ON DATABASE cloud_copasi_db TO cloud_copasi_user;
+GRANT
+postgres=# \q
+exit
+```
 
 ### User setup
 For security reasons, Cloud-COPASI should run as its own user.
