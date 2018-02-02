@@ -5,10 +5,10 @@ We host a free implementation of Cloud-COPASI at [cloud.copasi.org](cloud.copasi
 The following software packages must be installed and configured:
 * A Linux or UNIX system
 * Python 2.7
-* [LXML](http://lxml.de/)
-* [MatPlotLib](http://matplotlib.org/)
-* [Django](https://www.djangoproject.com/) version 1.11 or greater
-* [Boto](https://github.com/boto/boto)
+* [LXML](http://lxml.de/) (handled by "pip install -r requirements.txt" - see below)
+* [MatPlotLib](http://matplotlib.org/) (handled by "pip install -r requirements.txt" - see below)
+* [Django](https://www.djangoproject.com/) version 1.11 or greater (handled by "pip install -r requirements.txt" - see below)
+* [Boto](https://github.com/boto/boto) (handled by "pip install -r requirements.txt" - see below)
 * [Bosco](http://bosco.opensciencegrid.org/) (installed as a separate user - see below)
 * [COPASI](http://www.copasi.org) (executable as a separate user - see below)
 * A web server compatible with Django, such as Apache
