@@ -170,11 +170,10 @@ pip install -r requirements.txt
 
 Populate the database and create a superuser
 
-Go to the cloud-copasi directory and run syncdb and migrate:
+Go to the cloud-copasi directory and run migrate:
 
 ```shell
 cd cloud-copasi
-python manage.py syncdb
 python manage.py migrate
 ```
 
