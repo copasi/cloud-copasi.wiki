@@ -27,7 +27,7 @@ sudo apt-get install postgresql postgresql-contrib
 A new database should be created, and username and password should be set up to allow Cloud-COPASI to access this database. Refer to your database documentation for details on how to do this. Initially this user must have permission to create tables in the database.
 
 Eg.
-Become the postgress user (default from installation), to gain (inherited) priviledges for the postgres administrative user.
+Become the postgres user (default from installation), to gain (inherited) priviledges for the postgres administrative user.
 ```shell
 sudo -i -u postgres
 ```
