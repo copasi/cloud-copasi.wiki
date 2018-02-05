@@ -192,7 +192,7 @@ See http://docs.djangoproject.com/en/1.11/howto/deployment/wsgi/ for general det
 
 * Ensure Apache and mod_wsgi are installed and configured correctly
 * Configure the Apache site config by adding a new file to /etc/apache2/sites-available:
-* `sudo touch /etc/apache2/sites-available/cloud-copasi`
+* `sudo touch /etc/apache2/sites-available/cloud-copasi.conf`
 
 And add the following configuration to this file:
 
