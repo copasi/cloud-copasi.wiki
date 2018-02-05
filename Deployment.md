@@ -178,6 +178,13 @@ And create the static files directory
 ```shell
 python manage.py collectstatic
 ```
+Install a web server, including wsgi interface, if that hasn't already been done.
+E.g.:
+```shell
+sudo apt-get update
+sudo apt-get install apache2 libapache2-mod-wsgi
+```
+
 
 Now, add Cloud-COPASI to the web server configuration. Cloud-COPASI can be run on any web server capable of running Django applications (see http://docs.djangoproject.com/en/1.11/howto/deployment/), though the Django documentation recommends using Apache with the mod_wsgi Python interface.
 
