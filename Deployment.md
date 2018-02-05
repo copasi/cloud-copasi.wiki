@@ -16,6 +16,12 @@ The following software packages must be installed and configured:
 * Git
 
 ## Installation
+### User setup
+For security reasons, Cloud-COPASI should run as its own user.
+```shell
+adduser cloudcopasi
+su cloudcopasi
+```
 ### Database
 A PostGres database (on Ubuntu) example follows:
 Install, if not already done.
@@ -53,14 +59,6 @@ GRANT
 postgres=# \q
 exit
 ```
-
-### User setup
-For security reasons, Cloud-COPASI should run as its own user.
-```shell
-adduser cloudcopasi
-su cloudcopasi
-```
-
 ### Bosco
 Bosco is a client, built on top of [HTCondor](https://research.cs.wisc.edu/htcondor/), which enables sending jobs via ssh, to resources using different batch job schedulers (PBS, Torque, SLURM, etc.)
 It had been developed by [Open Science Grid](http://bosco.opensciencegrid.org/), but appears to be maintained/included as part of HTCondor. Packages are available for/in certain Linux distributions, 
