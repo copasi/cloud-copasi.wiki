@@ -166,7 +166,7 @@ This has been saved in ~/cloud-copasi/requirements.txt ("pip freeze > requiremen
 pip install -r requirements.txt
 ```
 
-Go to the cloud-copasi directory and run migrate:
+Go to the cloud-copasi directory and run migrate, to create/update the Django website's data "model" in the database.
 
 ```shell
 cd cloud-copasi
