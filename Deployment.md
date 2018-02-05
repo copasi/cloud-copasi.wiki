@@ -179,9 +179,9 @@ And create the static files directory
 python manage.py collectstatic
 ```
 
-Now, add Cloud-COPASI to the web server configuration. Cloud-COPASI can be run on any web server capable of running Django applications (see http://docs.djangoproject.com/en/1.2/howto/deployment/), though the Django documentation recommends using Apache with the mod_wsgi Python interface.
+Now, add Cloud-COPASI to the web server configuration. Cloud-COPASI can be run on any web server capable of running Django applications (see http://docs.djangoproject.com/en/1.11/howto/deployment/), though the Django documentation recommends using Apache with the mod_wsgi Python interface.
 
-See http://docs.djangoproject.com/en/1.5/howto/deployment/modwsgi/ for general details on deployment. In Ubuntu, the general installation procedure is as follows:
+See http://docs.djangoproject.com/en/1.11/howto/deployment/wsgi/ for general details on deployment. In Ubuntu, the general installation procedure is as follows:
 
 * Ensure Apache and mod_wsgi are installed and configured correctly
 * Configure the Apache site config by adding a new file to /etc/apache2/sites-available:
