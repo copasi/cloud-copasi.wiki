@@ -166,8 +166,6 @@ This has been saved in ~/cloud-copasi/requirements.txt ("pip freeze > requiremen
 pip install -r requirements.txt
 ```
 
-Populate the database and create a superuser
-
 Go to the cloud-copasi directory and run migrate:
 
 ```shell
