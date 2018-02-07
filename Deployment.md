@@ -71,6 +71,11 @@ cd  condor-8.6.9-x86_64_Ubuntu16-stripped
 ./bosco_install
 cd
 ```
+If you get an error about not being able to find libgomp.so.1, or something, you can try to install that (Ubuntu), and try again.
+```shell
+sudo apt-get install libgomp1
+```
+
 This, by default, appears to install bosco into the cloudcopasi user's home directory (~/bosco). This is the default expected location in settings.py.EXAMPLE.
 
 It looks like Bosco needs to some environment variables loaded, and to be started, if you want to test.
