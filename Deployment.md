@@ -148,18 +148,18 @@ sudo pip install virtualenv
 ```
 
 virtualenv is used to set up local directories for a separate Python, pip, and any python modules you want to install. It also includes shell commands which, when run (i.e. "sourced")
-will set your PYTHON_PATH to first look in your local environment for your Python stuff. This also loads a shell function to "deactivate" this behavior.
+will set your PYTHONPATH to first look in your local environment for your Python stuff. This also loads a shell function to "deactivate" this behavior.
 ```shell
 cd ~/cloud-copasi
-virtualenv env
+virtualenv venv
 ```
-. . . creates a an "env" directory, which will be minimally populated with local versions of Python, pip, some shell code, etc.
-Now let's "activate" our shell environment to set our shell's PYTHON_PATH to try and use any python stuff under our "env" directory, before any system Python packages 
+. . . creates a an "venv" directory, which will be minimally populated with local versions of Python, pip, some shell code, etc.
+Now let's "activate" our shell environment to set our shell's PYTHON_PATH to try and use any python stuff under our "venv" directory, before any system Python packages 
 (and set the prompt to remind us of this state)
 ```shell
-source env/bin/activate
+source venv/bin/activate
 ```
-Now is where this sandboxing will help us. The pip now used will be the local one, and packages installed with that will now be installed under our "env". We could now use pip to install
+Now is where this sandboxing will help us. The pip now used will be the local one, and packages installed with that will now be installed under our "venv". We could now use pip to install
 Django and the other Python dependencies, individually. But we can instead utilize a list of the exact packages, with versions, to tell pip what to install.
 This has been saved in ~/cloud-copasi/requirements.txt ("pip freeze > requirements.txt" generated this from a working configuration). Tell pip to install these by . . .
 ```shell
