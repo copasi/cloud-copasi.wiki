@@ -73,6 +73,11 @@ cd
 ```
 This, by default, appears to install bosco into the cloudcopasi user's home directory (~/bosco). This is the default expected location in settings.py.EXAMPLE.
 
+It looks like Bosco needs to some environment variables loaded, and to be started, if you want to test.
+```shell
+source bosco/bosco_setenv
+bosco_start
+```
 ### COPASI
 You should also ensure that the CopasiSE binary is available, readable, and executable by the cloud-copasi user. E.g.
 ```shell
