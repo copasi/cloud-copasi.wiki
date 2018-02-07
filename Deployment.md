@@ -69,7 +69,7 @@ Unpack this in the home directory of the cloudcopasi user, and run the bosco ins
 tar -xvzf condor-8.6.9-x86_64_Ubuntu16-stripped.tar.gz
 cd  condor-8.6.9-x86_64_Ubuntu16-stripped
 ./bosco_install
-
+cd
 ```
 This, by default, appears to install bosco into the cloudcopasi user's home directory (~/bosco). This is the default expected location in settings.py.EXAMPLE.
 
@@ -166,10 +166,9 @@ This has been saved in ~/cloud-copasi/requirements.txt ("pip freeze > requiremen
 pip install -r requirements.txt
 ```
 
-Go to the cloud-copasi directory and run migrate, to create/update the Django website's data "model" in the database.
+While in the the ~/cloud-copasi directory run migrate, to create/update the Django website's data "model" in the database.
 
 ```shell
-cd cloud-copasi
 python manage.py migrate
 ```
 
