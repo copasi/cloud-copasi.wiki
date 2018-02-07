@@ -66,7 +66,7 @@ but seem to have problematic defaults, not working well for a personal Bosco poo
 can be found [here](https://research.cs.wisc.edu/htcondor/downloads/). For an Ubuntu 16.4 system, I went for the Current Stable Release  condor-8.6.9-x86_64_Ubuntu16-stripped.tar.gz.
 Unpack this in the home directory of the cloudcopasi user, and run the bosco install script.
 ```shell
-tar -xvxf condor-8.6.9-x86_64_Ubuntu16-stripped.tar.gz
+tar -xvzf condor-8.6.9-x86_64_Ubuntu16-stripped.tar.gz
 cd  condor-8.6.9-x86_64_Ubuntu16-stripped
 ./bosco_install
 
