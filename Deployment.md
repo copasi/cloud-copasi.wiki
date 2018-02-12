@@ -221,7 +221,7 @@ And add the following configuration to this file:
             Require all granted
         </Directory>
 
-    WSGIDaemonProcess cloud-copasi user=cloudcopasi group=cloudcopasi threads=5 python-path=/home/cloudcopasi/cloud-copsai/ python-home=/home/cloudcopasi/cloud-copasi/env
+    WSGIDaemonProcess cloud-copasi user=cloudcopasi group=cloudcopasi threads=5 python-path=/home/cloudcopasi/cloud-copsai/ python-home=/home/cloudcopasi/cloud-copasi/venv
     WSGIProcessGroup cloud-copasi
     WSGIScriptAlias /cloud-copasi /home/cloudcopasi/cloud-copasi/cloud_copasi/wsgi.py
 
