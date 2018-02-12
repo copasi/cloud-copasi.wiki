@@ -212,25 +212,22 @@ And add the following configuration to this file:
         Alias /cloud-copasi/static /home/cloudcopasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/
 
         <Directory /home/cloudcopasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/>
-            Order deny,allow
-            Allow from all
+            Require all granted
         </Directory>
     
         Alias /cloud-copasi/admin/static /home/cloudcopasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/admin-media/
     
         <Directory /home/cloudcopasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/admin-media/>
-            Order deny,allow
-            Allow from all
+            Require all granted
         </Directory>
 
-    WSGIDaemonProcess cloud-copasi user=cloudcopasi group=cloudcopasi threads=5 python-path=/home/cloudcopasi/cloud-copsai/
+    WSGIDaemonProcess cloud-copasi user=cloudcopasi group=cloudcopasi threads=5 python-path=/home/cloudcopasi/cloud-copsai/ python-home=/home/cloudcopasi/cloud-copasi/env
     WSGIProcessGroup cloud-copasi
     WSGIScriptAlias /cloud-copasi /home/cloudcopasi/cloud-copasi/cloud_copasi/wsgi.py
 
 
         <Directory /home/cloudcopasi/cloud-copasi/cloud_copasi/>
-            Order deny,allow
-            Allow from all
+            Require all granted
         </Directory>
     
         ErrorLog /var/log/apache2/error.log
