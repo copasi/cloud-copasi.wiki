@@ -279,11 +279,15 @@ Under Ubuntu/Debian, the update-rc.d command can be used to automatically add th
 
 The daemon can now be started as follows:
 
-sudo /etc/init.d/cloud-copasi-daemon start
+`sudo /etc/init.d/cloud-copasi-daemon start`
+or
+`sudo service cloud-copasi-daemon start`
 
 And stopped:
 
-sudo /etc/init.d/cloud-copasi-daemon stop
+`sudo /etc/init.d/cloud-copasi-daemon stop`
+or
+`sudo service cloud-copasi-daemon stop`
 
 # Upgrading
 Upgrading to a new version of Cloud-COPASI requires a few simple steps:
