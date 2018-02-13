@@ -264,7 +264,7 @@ Alternatively (and recommended), you can add the daemon as a system process.For 
     #Fill in the appropriate locations in the PYTHONPATH below.
     
     #Replace cloudcopasi with the username you wish to run the cloud-copasi-daemon as
-    sudo -u cloudcopasi sh -c "export PYTHONPATH=$PYTHONPATH:/home/cloudcopasi/cloud-copasi; export DJANGO_SETTINGS_MODULE=cloud_copasi.settings; python /home/cloudcopasi/cloud-copasi/cloud_copasi/background_daemon/cloud_copasi_daemon.py $@"
+    sudo -u cloudcopasi sh -c "export PYTHONPATH=$PYTHONPATH:/home/cloudcopasi/cloud-copasi; export PYTHONHOME=/home/cloudcopasi/cloud-copasi/venv; export DJANGO_SETTINGS_MODULE=cloud_copasi.settings; python /home/cloudcopasi/cloud-copasi/cloud_copasi/background_daemon/cloud_copasi_daemon.py $@"
     
 
 And mark it as executable
