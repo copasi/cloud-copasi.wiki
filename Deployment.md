@@ -209,13 +209,13 @@ And add the following configuration to this file:
         ServerName domain.com
         ServerAlias cloudcopasi
 
-        Alias /cloud-copasi/static /home/cloudcopasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/
+        Alias /static /home/cloudcopasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/
 
         <Directory /home/cloudcopasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/>
             Require all granted
         </Directory>
     
-        Alias /cloud-copasi/admin/static /home/cloudcopasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/admin-media/
+        Alias /admin/static /home/cloudcopasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/admin-media/
     
         <Directory /home/cloudcopasi/cloud-copasi/cloud_copasi/web_interface/templates/static-all/admin-media/>
             Require all granted
@@ -223,7 +223,7 @@ And add the following configuration to this file:
 
     WSGIDaemonProcess cloud-copasi user=cloudcopasi group=cloudcopasi threads=5 python-path=/home/cloudcopasi/cloud-copsai/ python-home=/home/cloudcopasi/cloud-copasi/venv
     WSGIProcessGroup cloud-copasi
-    WSGIScriptAlias /cloud-copasi /home/cloudcopasi/cloud-copasi/cloud_copasi/wsgi.py
+    WSGIScriptAlias / /home/cloudcopasi/cloud-copasi/cloud_copasi/wsgi.py
 
 
         <Directory /home/cloudcopasi/cloud-copasi/cloud_copasi/>
