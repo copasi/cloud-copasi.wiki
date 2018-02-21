@@ -57,7 +57,7 @@ ALTER ROLE
 postgres=# GRANT ALL PRIVILEGES ON DATABASE cloud_copasi_db TO cloud_copasi_user;
 GRANT
 postgres=# \q
-exit
+logout
 ```
 ### Bosco
 Bosco is a client, built on top of [HTCondor](https://research.cs.wisc.edu/htcondor/), which enables sending jobs via ssh, to resources using different batch job schedulers (PBS, Torque, SLURM, etc.)
