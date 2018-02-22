@@ -248,46 +248,15 @@ Now enable the site, and reload apache
 The background daemon runs in addition to the web server, and periodically polls the bosco queue for completed jobs. The background daemon is located in cloud_copasi/background_daemon/cloud_copasi_daemon.py, and can be started by adding the cloud-copasi source folder to the python path, and setting the DJANGO_SETTINGS_MODULE variable as above, and then running
 * `python cloud_copasi_daemon.py start`
 
-Alternatively (and recommended), you can add the daemon as a system process.For example, in Ubuntu, save the following code in /etc/init.d/cloud-copasi-daemon:
+Alternatively (and recommended), you can add the daemon as a system process. For example, in Ubuntu, you can add a systemd unit specification. To do this . . .
 
-    #!/bin/bash
-    ### BEGIN INIT INFO
-    # Provides:          cloud_copasi_daemon
-    # Required-Start:    $all
-    # Required-Stop:     $all
-    # Default-Start:     2 3 4 5
-    # Default-Stop:      0 1 6
-    # Short-Description: Start cloud copasi daemon
-    # Description:       Enable service provided by cloud-coapsi daemon.
-    ### END INIT INFO
-    
-    #Fill in the appropriate locations in the PYTHONPATH below.
-    
-    #Replace cloudcopasi with the username you wish to run the cloud-copasi-daemon as
-    sudo -u cloudcopasi sh -c "export PYTHONPATH=$PYTHONPATH:/home/cloudcopasi/cloud-copasi; export PYTHONHOME=/home/cloudcopasi/cloud-copasi/venv; export DJANGO_SETTINGS_MODULE=cloud_copasi.settings; python /home/cloudcopasi/cloud-copasi/cloud_copasi/background_daemon/cloud_copasi_daemon.py $@"
-    
-
-And mark it as executable
-
-`sudo chmod +x /etc/init.d/cloud-copasi-daemon`
-
-
-Under Ubuntu/Debian, the update-rc.d command can be used to automatically add the appropriate links so that the daemon automatically starts on boot:
-
-`sudo update-rc.d cloud-copasi-daemon defaults`
-
-
-The daemon can now be started as follows:
-
-`sudo /etc/init.d/cloud-copasi-daemon start`
-or
-`sudo service cloud-copasi-daemon start`
-
-And stopped:
-
-`sudo /etc/init.d/cloud-copasi-daemon stop`
-or
-`sudo service cloud-copasi-daemon stop`
+```shell
+sudo cp /home/cloudcopasi/cloud-copasi/cloud-copasi-daemon.service.EXAMPLE /etc/systemd/system/cloud-copasi-daemon.service
+sudo systemctl enable cloud-copasi-daemon.service
+sudo systemctl start cloud-copasi-daemon.service
+```
+That should allow the system to handle starting and stopping of /home/cloudcopasi/cloud-copasi/cloud_copasi/background_daemon/cloud_copasi_daemon.py via 
+/home/cloudcopasi/cloud-copasi/cloud-copasi-daemon.sh (and start it immediately).
 
 # Upgrading
 Upgrading to a new version of Cloud-COPASI requires a few simple steps:
