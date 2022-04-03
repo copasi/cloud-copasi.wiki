@@ -1,4 +1,6 @@
 ## Introduction
+**These instructions are being updated and are not yet in a complete state. Come back later and use only when this message has been removed!**
+
 These are instructions to deploy your own implementation of Cloud-COPASI directly from the source code.
 
 ## Requirements
@@ -6,11 +8,15 @@ The following software packages must be installed and configured:
 * A Linux or UNIX system
 * Python 3.8 or above
 * A web server compatible with Django, such as Apache
-* A database compatible with Django, such as Postgres, MySQL, Oracle and SQLite, along with an appropriate Python wrapper (see [here](https://docs.djangoproject.com/en/1.11/ref/databases/) for full details.
-* Git
-* [Django](https://www.djangoproject.com/) version 1.11 or greater (handled by "pip install -r requirements.txt" - see below)
+* A database compatible with Django, such as postgreSQL, MySQL, Oracle and SQLite, along with an appropriate Python wrapper (see [here](https://docs.djangoproject.com/en/1.11/ref/databases/) for full details.
+* [Django](https://www.djangoproject.com/) version 3.x or greater (handled by "pip install -r requirements.txt" - see below)
+* [Django-extensions](https://github.com/django-extensions/django-extensions) version 3.0.8 or above
 * [MatPlotLib](http://matplotlib.org/) (handled by "pip install -r requirements.txt" - see below)
-* [Boto](https://github.com/boto/boto) (handled by "pip install -r requirements.txt" - see below)
+* [Cycler](https://matplotlib.org/cycler/) version 0.10.0 or above
+* [Psycopgy2](https://www.psycopg.org/) version 2.8.5 or above
+* [Dateutil](https://dateutil.readthedocs.io/en/stable/) version 2.8.1 or above
+* [typing](https://docs.python.org/3/library/typing.html)  version 3.7.4.3 or above
+* [Boto](https://github.com/boto/boto) Python interface to AWS
 * [BasiCO](https://github.com/copasi/basico) (handled by "pip install -r requirements.txt" - see below)
 * [HTCondor](https://htcondor.org/) (installed as a separate user - see below)
 * [COPASI](http://www.copasi.org) (executable as a separate user - see below)
@@ -23,7 +29,7 @@ adduser cloudcopasi
 su - cloudcopasi
 ```
 ### Database
-A Postgres database (on Ubuntu) example follows:
+A postgreSQL database (on Ubuntu) example follows:
 Install, if not already done.
 ```shell
 sudo apt-get update
