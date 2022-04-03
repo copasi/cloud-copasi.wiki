@@ -1,29 +1,29 @@
 ## Introduction
-We host a free implementation of Cloud-COPASI at [cloud.copasi.org](cloud.copasi.org). However, if you would prefer, you can deploy your own implementation from the source code by following the instructions below.
+These are instructions to deploy your own implementation of Cloud-COPASI directly from the source code.
 
 ## Requirements
 The following software packages must be installed and configured:
 * A Linux or UNIX system
-* Python 2.7
-* [LXML](http://lxml.de/) (handled by "pip install -r requirements.txt" - see below)
-* [MatPlotLib](http://matplotlib.org/) (handled by "pip install -r requirements.txt" - see below)
-* [Django](https://www.djangoproject.com/) version 1.11 or greater (handled by "pip install -r requirements.txt" - see below)
-* [Boto](https://github.com/boto/boto) (handled by "pip install -r requirements.txt" - see below)
-* [Bosco](http://bosco.opensciencegrid.org/) (installed as a separate user - see below)
-* [COPASI](http://www.copasi.org) (executable as a separate user - see below)
+* Python 3.8 or above
 * A web server compatible with Django, such as Apache
-* A database compatible with Django, such as PostGres, MySQL, Oracle and SQLite, along with an appropriate Python wrapper (see [here](https://docs.djangoproject.com/en/1.11/ref/databases/) for full details.
+* A database compatible with Django, such as Postgres, MySQL, Oracle and SQLite, along with an appropriate Python wrapper (see [here](https://docs.djangoproject.com/en/1.11/ref/databases/) for full details.
 * Git
+* [Django](https://www.djangoproject.com/) version 1.11 or greater (handled by "pip install -r requirements.txt" - see below)
+* [MatPlotLib](http://matplotlib.org/) (handled by "pip install -r requirements.txt" - see below)
+* [Boto](https://github.com/boto/boto) (handled by "pip install -r requirements.txt" - see below)
+* [BasiCO](https://github.com/copasi/basico) (handled by "pip install -r requirements.txt" - see below)
+* [HTCondor](https://htcondor.org/) (installed as a separate user - see below)
+* [COPASI](http://www.copasi.org) (executable as a separate user - see below)
 
 ## Installation
 ### User setup
 For security reasons, Cloud-COPASI should run as its own user.
 ```shell
 adduser cloudcopasi
-su cloudcopasi
+su - cloudcopasi
 ```
 ### Database
-A PostGres database (on Ubuntu) example follows:
+A Postgres database (on Ubuntu) example follows:
 Install, if not already done.
 ```shell
 sudo apt-get update
