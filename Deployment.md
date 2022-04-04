@@ -65,29 +65,51 @@ GRANT
 postgres=# \q
 logout
 ```
-### Bosco
-Bosco is a client, built on top of [HTCondor](https://research.cs.wisc.edu/htcondor/), which enables sending jobs via ssh, to resources using different batch job schedulers (PBS, Torque, SLURM, etc.)
-It had been developed by [Open Science Grid](http://bosco.opensciencegrid.org/), but appears to be maintained/included as part of HTCondor. Packages are available for/in certain Linux distributions, 
-but seem to have problematic defaults, not working well for a personal Bosco pool. So to avoid this, and separate dependencies from the operating system, let's just download the tarball. The download 
-can be found [here](https://research.cs.wisc.edu/htcondor/downloads/). For an Ubuntu 16.4 system, I went for the Current Stable Release  condor-8.6.9-x86_64_Ubuntu16-stripped.tar.gz.
-Unpack this in the home directory of the cloudcopasi user, and run the bosco install script.
+### HTCondor
+[HTCondor](https://research.cs.wisc.edu/htcondor/) is a high-throughput computing manager which is used as the underlying system to submit COPASI jobs to a compute pool. Cloud-COPASI uses the Bosco part of HTCondor to send jobs via ssh to remote batch job schedulers (PBS, LSF, SLURM, etc.) While Bosco was developed by [Open Science Grid](http://bosco.opensciencegrid.org/) it is now included as part of HTCondor.
+
+HTCondor is installed on the server that runs Cloud-COPASI. These instructions were tested with version 9.1.2, and hopefully will work with more recent versions of HTCondor (though not older). We install a HTCondor tarball with binaries that can be found [here](https://research.cs.wisc.edu/htcondor/tarball/). Chose the version number required (9.1.2 for these instructions) and finally the appropriate Linux distribution (in our case this is [CentOS7](https://research.cs.wisc.edu/htcondor/tarball/9.1/9.1.2/release/condor-9.1.2-x86_64_CentOS7-stripped.tar.gz) ).
+
+Unpack this in the home directory of the cloudcopasi user, and run the install script.
 ```shell
-tar -xvzf condor-8.6.9-x86_64_Ubuntu16-stripped.tar.gz
-cd  condor-8.6.9-x86_64_Ubuntu16-stripped
-./bosco_install
-cd
+tar -xvf condor-*-stripped.tar.gz
+mv condor-*stripped condor
+cd condor
+bin/make-personal-from-tarball
+cd ~
 ```
-If you get an error about not being able to find libgomp.so.1, or something, you can try to install that (Ubuntu), and try again.
+Cloud-COPASI needs a customized version of bosco_cluster, this is done by applying a patch:
 ```shell
-sudo apt-get install libgomp1
+patch condor/bin/bosco_cluster < cloud-copasi/condor_overlay/bin/bosco_cluster.patch
 ```
 
-This, by default, appears to install bosco into the cloudcopasi user's home directory (~/bosco). This is the default expected location in settings.py.EXAMPLE.
-
-It looks like Bosco needs to some environment variables loaded, and to be started, if you want to test.
+We we will use file-based authentication, and this is set up with the following commands:
 ```shell
-source bosco/bosco_setenv
-bosco_start
+mkdir -p condor/local/fs-auth
+echo "FS_LOCAL_DIR=/home/cloudcopasi/condor/local/fs_auth" > condor/local/config.d/condor_config.local
+```
+
+We prefer to use a passwordless key for Bosco's interaction with the submit nodes, and for that we have to create the key ourselves before letting Bosco do it iself. This is achieved by the following (leave password empty by just pressing Enter):
+```shell
+ssh-keygen -b 4096 -f .ssh/bosco_key.rsa
+```
+
+Finally we load the HTCondor environment variables and start HTCondor.
+```shell
+. condor/condor.sh
+condor_master
+```
+HTCondor is now running and will be used by Cloud-COPASI. Let's test it:
+```shell
+condor_q
+```
+which should produce output similar to this:
+```shell
+-- Schedd: yourhost.com : <10.10.1.103:44733?... @ 02/22/22 22:22:22
+OWNER BATCH_NAME      SUBMITTED   DONE   RUN    IDLE   HOLD  TOTAL JOB_IDS
+
+Total for query: 0 jobs; 0 completed, 0 removed, 0 idle, 0 running, 0 held, 0 suspended 
+Total for all users: 0 jobs; 0 completed, 0 removed, 0 idle, 0 running, 0 held, 0 suspended
 ```
 ### COPASI
 You should also ensure that the CopasiSE binary is available, readable, and executable by the cloud-copasi user. E.g.
