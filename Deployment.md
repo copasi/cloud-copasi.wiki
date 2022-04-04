@@ -85,7 +85,7 @@ patch condor/bin/bosco_cluster < cloud-copasi/condor_overlay/bin/bosco_cluster.p
 
 We we will use file-based authentication, and this is set up with the following commands:
 ```shell
-mkdir -p condor/local/fs-auth
+mkdir -p condor/local/fs_auth
 echo "FS_LOCAL_DIR=/home/cloudcopasi/condor/local/fs_auth" > condor/local/config.d/condor_config.local
 ```
 
