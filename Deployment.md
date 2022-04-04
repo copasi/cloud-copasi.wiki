@@ -70,7 +70,7 @@ logout
 
 HTCondor is installed on the server that runs Cloud-COPASI. These instructions were tested with version 9.1.2, and hopefully will work with more recent versions of HTCondor (though not older). We install a HTCondor tarball with binaries that can be found [here](https://research.cs.wisc.edu/htcondor/tarball/). Chose the version number required (9.1.2 for these instructions) and finally the appropriate Linux distribution (in our case this is [CentOS7](https://research.cs.wisc.edu/htcondor/tarball/9.1/9.1.2/release/condor-9.1.2-x86_64_CentOS7-stripped.tar.gz) ).
 
-Unpack this in the home directory of the cloudcopasi user, and run the install script.
+Unpack the tarball in the home directory of the cloudcopasi user, and run the install script.
 ```shell
 tar -xvf condor-*-stripped.tar.gz
 mv condor-*stripped condor
