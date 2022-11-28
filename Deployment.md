@@ -68,7 +68,7 @@ logout
 ### HTCondor
 [HTCondor](https://research.cs.wisc.edu/htcondor/) is a high-throughput computing manager which is used as the underlying system to submit COPASI jobs to a compute pool. Cloud-COPASI uses the Bosco part of HTCondor to send jobs via ssh to remote batch job schedulers (PBS, LSF, SLURM, etc.) While Bosco was developed by [Open Science Grid](http://bosco.opensciencegrid.org/) it is now included as part of HTCondor.
 
-HTCondor is installed on the server that runs Cloud-COPASI. These instructions were tested with version 9.1.2, and hopefully will work with more recent versions of HTCondor (though not older). We install a HTCondor tarball with binaries that can be found [here](https://research.cs.wisc.edu/htcondor/tarball/). Chose the version number required (9.1.2 for these instructions) and finally the appropriate Linux distribution (in our case this is [CentOS7](https://research.cs.wisc.edu/htcondor/tarball/9.1/9.1.2/release/condor-9.1.2-x86_64_CentOS7-stripped.tar.gz) ).
+HTCondor is installed on the server that runs Cloud-COPASI. These instructions were tested with version 9.12.0, and hopefully will work with more recent versions of HTCondor (though not older). We install a HTCondor tarball with binaries that can be found [here](https://research.cs.wisc.edu/htcondor/tarball/). Chose the version number required (9.12.0 for these instructions) and finally the appropriate Linux distribution (in our case this is [CentOS7](https://research.cs.wisc.edu/htcondor/tarball/9.x/9.12.0/release/condor-9.12.0-x86_64_CentOS7-stripped.tar.gz) ).
 
 Unpack the tarball in the home directory of the cloudcopasi user, and run the install script.
 ```shell
@@ -78,10 +78,11 @@ cd condor
 bin/make-personal-from-tarball
 cd ~
 ```
-Cloud-COPASI needs a customized version of bosco_cluster, this is done by applying a patch:
+Cloud-COPASI needs a customized version of condor_remote_cluster, this is done by applying a patch:
 ```shell
-patch condor/bin/bosco_cluster < cloud-copasi/condor_overlay/bin/bosco_cluster.patch
+patch condor/bin/condor_remote_cluster < cloud-copasi/condor_overlay/bin/bosco_cluster.patch
 ```
+(For older versions of HTCondor, condor_remote_cluster was called bosco_cluster, if installing an older version you may need to change the above command accordingly)
 
 We we will use file-based authentication, and this is set up with the following commands:
 ```shell
