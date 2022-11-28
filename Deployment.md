@@ -149,13 +149,6 @@ Copy the Copasi model file used in the cluster test into the copasi directory.
 cp cloud-copasi/brusselator_scan_test.cps copasi/
 ```
 
-Replace the file in your bosco installation (~/bosco/bin/bosco_cluster) with the customised file in cloud-copasi/bosco, and ensure that the copasise variable points to the location of the CopasiSE binary.
-```shell
-cd bosco/bin
-mv bosco_cluster bosco_cluster.orig
-cp ../../cloud-copasi/bosco/bosco_cluster .
-cd
-```
 ### Let our environment know . . .
 
 Add the Cloud-COPASI source folder to the python path, and set the Django setting module:
